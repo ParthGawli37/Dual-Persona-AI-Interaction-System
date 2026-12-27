@@ -189,7 +189,7 @@ CRITICAL BEHAVIOR:
 # GET PROMPT
 # -------------------------
 def get_personality_prompt():
-    if current_personality == "talk":
+    if current_personality == "sadie":
         return PERSONAS["talk"]["prompt"]
 
     return get_base_identity()

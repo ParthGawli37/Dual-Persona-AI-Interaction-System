@@ -22,8 +22,8 @@ class OpenRouterAI:
             # REQUEST PAYLOAD
             # -------------------------
             data = {
-                # 🔥 Better model (less assistant-like)
-                "model": "meta-llama/llama-3-8b-instruct",
+                # OpenRouter picks one of its free models
+                "model": "openrouter/free",
 
                 # 🔥 Makes responses less robotic
                 "temperature": 0.8,
