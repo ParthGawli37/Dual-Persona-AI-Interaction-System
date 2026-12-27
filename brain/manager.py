@@ -106,7 +106,7 @@ class BrainManager:
                 }
 
             return {
-                "text": f"Sir, it's currently {data['temperature']}°C with {data['condition']}. Feels {data['feel']}.",
+                "text": f"Sir, it's currently {data['temperature']}°C in Mumbai, with wind at {data['wind']} km/h.",
                 "status": "success"
             }
 

@@ -1,5 +1,8 @@
 import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
@@ -15,7 +18,9 @@ class GroqAI:
             }
 
             data = {
-                "model": "llama-3.1-8b-instant",  # ✅ stable model
+                "model": "openai/gpt-oss-20b",
+                "reasoning_effort": "low",
+                "include_reasoning": False,
                 "messages": [
                     {"role": "user", "content": prompt}
                 ]

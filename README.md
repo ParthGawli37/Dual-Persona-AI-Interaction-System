@@ -1,122 +1,67 @@
-# 🚀 LECH — Dual Persona AI Interaction System
+# LECH: a dual-persona AI assistant
 
-LECH is a structured AI interaction system designed for **real-world usefulness**, not entertainment.
+LECH is a text chat for the terminal with two AI personas you switch between. It is a personal, experimental project
+for someone who is learning QA automation and wants to think and speak more clearly.
 
-It focuses on improving:
+| Persona | What it is for | AI service |
+|---|---|---|
+| **JARVIS** (starts first) | Short, direct answers on QA, automation and AI, with next steps | Groq, `openai/gpt-oss-20b` |
+| **Sadie** | Calm, natural conversation practice | OpenRouter, `openrouter/free` (it picks a free model) |
 
-* 🧠 Thinking clarity
-* 🗣️ Conversational fluency
-* ⚡ Real-time communication stability
+## Run it
 
----
+You need Python 3.10 or newer, a [Groq key](https://console.groq.com/keys) for JARVIS and an
+[OpenRouter key](https://openrouter.ai/keys) for Sadie.
 
-## 🧩 Core Concept
+```bash
+git clone https://github.com/ParthGawli37/Dual-Persona-AI-Interaction-System.git
+cd Dual-Persona-AI-Interaction-System
+pip install requests python-dotenv
+```
 
-LECH is built around **two strictly separated personas**:
+Make a file named `.env` in the project folder with your keys. Git ignores it, so it stays on your computer:
 
-### 🔹 JARVIS — Analytical Engine
+```text
+GROQ_API_KEY=your-groq-key
+OPENROUTER_API_KEY=your-openrouter-key
+```
 
-* Structured and direct
-* Focused on QA Automation, AI, and problem-solving
-* Converts confusion into clear next steps
+Then start it from the project folder:
 
-### 🔸 Sadie — Conversational Presence
+```bash
+python main.py
+```
 
-* Calm, natural, non-dominant
-* Helps reduce pressure during communication
-* Trains fluency through real interaction (not scripts)
+## Commands
 
-> ⚠️ These personas NEVER overlap.
+| Type | What happens |
+|---|---|
+| `/jarvis` or `/sadie` | Switch persona |
+| `search <topic>` | Show the Wikipedia summary of a topic, without using AI |
+| A message with "weather", "temperature", "hot", "cold", "warm" or "rain" | Show the current weather in Mumbai |
+| `/clear` | Clear the screen |
+| `exit` | Quit |
 
----
+## How it works
 
-## 🎯 Purpose
+- Each persona remembers the last three exchanges separately, until you quit.
+- Topics you mention often, such as API testing or automation, are counted in `core/memory.db` and shape later answers.
+- Each message goes to the AI service together with the time of day, a short user profile written in
+  `brain/manager.py`, and those topics. Change the profile there to describe yourself.
+- JARVIS greets you once a day.
 
-This system is designed to:
+| Path | What it holds |
+|---|---|
+| `main.py` | The chat loop and the commands |
+| `brain/` | Choosing the persona, building the prompt, calling Groq and OpenRouter |
+| `core/` | Memory, time of day, Wikipedia search and weather |
 
-* Eliminate overthinking while speaking
-* Improve real conversational ability
-* Build confidence under pressure
-* Support learning through structured + natural interaction
+## Not finished yet
 
----
+- "Trending" topics are a fixed list, not live news.
+- Voice (`modules/voice_engine.py`) and a local model through Ollama (`brain/ollama.py`) are written but not connected.
+  The settings in `config/settings.py` have no effect yet.
 
-## 👤 User Focus
+## Author
 
-Designed for learners who:
-
-* Want to master **QA Automation**
-* Struggle with **real-time communication**
-* Tend to **rush or over-correct while speaking**
-
----
-
-## ⚙️ System Philosophy
-
-* ❌ Not a chatbot
-
-* ❌ Not roleplay
-
-* ❌ Not entertainment
-
-* ✅ Real interaction system
-
-* ✅ Practical learning support
-
-* ✅ Cognitive + conversational training
-
----
-
-## 🧠 How It Works
-
-| Component | Role                                            |
-| --------- | ----------------------------------------------- |
-| JARVIS    | Drives clarity, structure, and execution        |
-| Sadie     | Maintains natural conversation flow and comfort |
-
----
-
-## 📌 Key Design Rules
-
-* Personas must remain **strictly separate**
-* No scripted or artificial behavior
-* No over-questioning
-* No forced conversation direction
-* Natural flow > perfect responses
-
----
-
-## 🛠️ Tech Direction (Planned)
-
-* AI prompt engineering system
-* QA Automation learning integration
-* Real-time conversational modeling
-* Behavioral response tuning
-
----
-
-## 🚧 Current Status
-
-> 🟡 In active development
-> Core system design established. Expanding interaction depth and real-world use cases.
-
----
-
-## 🤝 Contributing
-
-This project is currently personal and experimental.
-Future collaboration may open after core stability.
-
----
-
-## 📎 Vision
-
-To build an AI system that:
-
-* feels real
-* improves real skills
-* and removes artificial interaction patterns
-
----
-
-⭐ If this concept interests you, consider following the project.
+Parth Gawli
